@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://cdn-icons-png.flaticon.com/512/3602/3602145.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal Notification Management System</title>
+    <meta name="description" content="Admin manages WhatsApp, Email, and Web Push notifications from one unified screen without logging into external provider dashboards." />
+    <!-- Modern Typography: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Register service worker for Web Push notifications
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('Notification SW registered with scope:', registration.scope);
+            })
+            .catch(error => {
+              console.log('Notification SW registration failed:', error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
