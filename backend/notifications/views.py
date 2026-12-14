@@ -165,7 +165,7 @@ def log_list(request):
 @api_view(['POST', 'GET'])
 def seed_initial_data(request):
     """
-    Seeds initial triggers and templates matching the assignment PDF specification.
+    Seeds initial triggers and templates.
     """
     initial_triggers = [
         {

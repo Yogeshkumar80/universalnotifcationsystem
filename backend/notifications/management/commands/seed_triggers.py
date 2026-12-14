@@ -2,7 +2,7 @@ from django.core.management.base import BaseCommand
 from notifications.models import Trigger, NotificationTemplate
 
 class Command(BaseCommand):
-    help = "Pre-populates default triggers and channel templates matching the assignment specification"
+    help = "Pre-populates default triggers and channel templates"
 
     def handle(self, *args, **options):
         initial_triggers = [

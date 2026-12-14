@@ -213,7 +213,7 @@ export default function App() {
               onClick={() => setActiveTab('guide')}
             >
               <BookOpen size={16} />
-              Task D & Setup Guide
+              Concepts & Setup Guide
             </button>
           </div>
 
@@ -262,7 +262,7 @@ export default function App() {
           />
         </>
       ) : (
-        /* Task D Answers & Setup Documentation */
+        /* Conceptual Answers & Setup Documentation */
         <SandboxGuide />
       )}
 

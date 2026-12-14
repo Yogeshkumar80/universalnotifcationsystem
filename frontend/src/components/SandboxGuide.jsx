@@ -4,11 +4,11 @@ import { HelpCircle, BookOpen, Key, CheckCircle, Smartphone, Mail, Bell } from '
 export default function SandboxGuide() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Task D Explanation Card */}
+      {/* Concept explanation card */}
       <div className="sim-card">
         <div className="sim-card-title">
           <BookOpen size={18} className="text-primary" />
-          <span>Core Concepts & Interview Answers (Task D)</span>
+          <span>Core Concepts</span>
         </div>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', marginTop: '10px' }}>

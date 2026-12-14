@@ -13,7 +13,7 @@
    - [Frontend on Vercel](#frontend-on-vercel)
 5. [Environment Variables Reference](#environment-variables-reference)
 6. [Supported Triggers & Channels](#supported-triggers--channels)
-7. [Task D Answers (Conceptual Understanding)](#task-d-answers-conceptual-understanding)
+7. [Conceptual Overview](#7-conceptual-overview)
 8. [End-to-End Walkthrough Script for Video Demo](#end-to-end-walkthrough-script-for-video-demo)
 
 ---
@@ -26,7 +26,7 @@ The system allows administrators to control multi-channel communications from a 
 - **Cells**: Individual channel template with instant on/off toggle, edit modal, and test-send capability.
 
 ### Graceful Fallback & Sandbox Mode
-Candidates and interns do not need paid or pre-approved WhatsApp / Postmark accounts to evaluate the project. Out of the box, the backend runs in **Sandbox Simulation Mode**:
+Users do not need paid or pre-approved WhatsApp / Postmark accounts to evaluate the project. Out of the box, the backend runs in **Sandbox Simulation Mode**:
 - Logs full message payloads, formatted variables, and delivery outcomes in the database.
 - Triggers real native browser notifications on your computer screen via Web Push.
 - Adding credentials into `.env` immediately promotes individual channels to **Live API Delivery Mode**.
@@ -56,7 +56,7 @@ Candidates and interns do not need paid or pre-approved WhatsApp / Postmark acco
 │       ├── urls.py                      # API endpoints
 │       ├── tests.py                     # Unit & integration test suite
 │       └── management/commands/
-│           └── seed_triggers.py         # Pre-seeds initial assignment triggers
+│           └── seed_triggers.py         # Pre-seeds default triggers
 │
 ├── frontend/                            # React + Vite Frontend (Vercel Ready)
 │   ├── package.json                     # React 18, Lucide icons, Vite
@@ -78,7 +78,7 @@ Candidates and interns do not need paid or pre-approved WhatsApp / Postmark acco
 │           ├── UserSimulator.jsx        # Website actions simulator (Login, Logout, etc.)
 │           ├── ActivityFeed.jsx         # Real-time audit log of dispatches
 │           ├── WebPushBanner.jsx        # Browser notification permission button
-│           └── SandboxGuide.jsx         # On-screen Task D guide & API docs
+│           └── SandboxGuide.jsx         # On-screen concepts guide & API docs
 │
 └── README.md                            # Comprehensive project documentation
 ```
@@ -205,7 +205,7 @@ ONESIGNAL_REST_API_KEY=your_rest_api_key
 
 ---
 
-## 7. Task D Answers (Conceptual Understanding)
+## 7. Conceptual Overview
 
 ### Q1: What is a trigger? Give 3 examples (not only login).
 **Answer:**  
@@ -245,18 +245,18 @@ When recording your walkthrough video demo, follow this sequence:
    - Point out the 1-screen matrix layout: Rows = Triggers, Columns = WhatsApp, Email, Web Push.
    - Click "Subscribe in Browser" at the top banner to enable live Web Push notifications.
 
-2. **Task A — Test Send all 3 Channels for Login (1 min)**:
+2. **Test Send all 3 Channels for Login (1 min)**:
    - Locate the **Login** row.
    - Click **Test send** on the **WhatsApp** cell &rarr; Show success toast and log.
    - Click **Test send** on the **Email** cell &rarr; Show success toast.
    - Click **Test send** on the **Web Push** cell &rarr; Point out the real desktop notification pop-up on screen!
 
-3. **Task B — Second Trigger (e.g. Order Placed) (45 sec)**:
+3. **Second Trigger (e.g. Order Placed) (45 sec)**:
    - Locate the **Order placed** row.
    - Click **Test send** across WhatsApp, Email, and Web Push.
    - Show how the message contains dynamic order variables (`{order_id}`, `{amount}`).
 
-4. **Task C — Edit Template & Toggle (1 min)**:
+4. **Edit Template & Toggle (1 min)**:
    - Click **Edit** on the WhatsApp cell of **Login**.
    - Change the text to: `"Welcome back, {name}! Great to see you again today."`
    - Click **Save Template** &rarr; Notice immediate update in the cell.
@@ -265,6 +265,6 @@ When recording your walkthrough video demo, follow this sequence:
    - Show that WhatsApp and Web Push fired, while Email was skipped because its toggle was off!
    - Toggle Email back **ON** and fire again to show all 3 channels active.
 
-5. **Review Activity Feed & Task D (45 sec)**:
+5. **Review Activity Feed & Concepts Guide (45 sec)**:
    - Scroll to the **Notification Activity & Delivery Feed** at the bottom to show the audit trail with timestamps and channel status badges.
-   - Click the **Task D & Setup Guide** tab at the top to highlight the conceptual answers and API setup details.
+   - Click the **Concepts & Setup Guide** tab at the top to highlight the conceptual answers and API setup details.

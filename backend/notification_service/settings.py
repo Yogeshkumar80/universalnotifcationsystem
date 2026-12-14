@@ -1,6 +1,6 @@
 """
 Django settings for notification_service project.
-Designed to be clean, readable for students/interns, and 100% production-ready for Render deployment.
+Designed to be clean, readable, and production-ready for Render deployment.
 """
 
 from pathlib import Path
