@@ -182,6 +182,10 @@ ONESIGNAL_APP_ID=your_app_id
 ONESIGNAL_REST_API_KEY=your_rest_api_key
 ```
 
+When `WHATSAPP_TEST_RECIPIENT` is set, it overrides the recipient supplied by
+the event or test-send request. Leave it blank to send to the recipient passed
+by the caller.
+
 *Note: If credentials are left blank, the system automatically uses graceful Sandbox Simulation with full browser Web Push support.*
 
 ---

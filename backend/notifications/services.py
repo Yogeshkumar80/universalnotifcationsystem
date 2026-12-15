@@ -19,10 +19,19 @@ def send_whatsapp_message(recipient_phone, message_text):
     """
     token = os.getenv('WHATSAPP_ACCESS_TOKEN', '').strip()
     phone_number_id = os.getenv('PHONE_NUMBER_ID', '').strip()
-    target_phone = recipient_phone or os.getenv('WHATSAPP_TEST_RECIPIENT', '').strip()
+    configured_recipient = os.getenv('WHATSAPP_TEST_RECIPIENT', '').strip()
+    target_phone = configured_recipient or str(recipient_phone or '').strip()
+    # Meta expects the international number without formatting characters.
+    target_phone = ''.join(char for char in target_phone if char.isdigit())
 
     if not target_phone:
-        target_phone = "+15551234567"
+        return {
+            "status": "FAILED",
+            "details": (
+                "WhatsApp recipient is missing. Set WHATSAPP_TEST_RECIPIENT "
+                "in backend/.env or provide a recipient phone number."
+            )
+        }
 
     # If credentials are provided in .env, make real API call
     if token and phone_number_id:
@@ -49,10 +58,27 @@ def send_whatsapp_message(recipient_phone, message_text):
                     "details": f"Live WhatsApp sent to {target_phone}. Response: {response.text}"
                 }
             else:
-                return {
-                    "status": "FAILED",
-                    "details": f"WhatsApp API error ({response.status_code}): {response.text}"
-                }
+                # Meta error 190 means the bearer token is expired, revoked,
+                # or invalid. Avoid returning the full provider response when
+                # a concise credential-specific action is available.
+                try:
+                    error_code = response.json().get("error", {}).get("code")
+                except (ValueError, AttributeError):
+                    error_code = None
+
+                if response.status_code == 401 or error_code == 190:
+                    details = (
+                        "Meta rejected WHATSAPP_ACCESS_TOKEN (OAuth error 190). "
+                        "Generate a valid WhatsApp Cloud API access token, update "
+                        "backend/.env, and restart the Django server."
+                    )
+                else:
+                    details = (
+                        f"WhatsApp API error ({response.status_code}): "
+                        f"{response.text}"
+                    )
+
+                return {"status": "FAILED", "details": details}
         except Exception as e:
             return {
                 "status": "FAILED",
@@ -220,7 +246,7 @@ def dispatch_single_template(template, recipient_info=None, extra_context=None):
     context = {
         "name": "Alex Smith",
         "email": "alex@example.com",
-        "phone": "+15550192834",
+        "phone": "",
         "time": "Just now",
         "order_id": "#ORD-8921",
         "amount": "$49.99",
@@ -229,7 +255,7 @@ def dispatch_single_template(template, recipient_info=None, extra_context=None):
         context.update(extra_context)
 
     recipient_info = recipient_info or {}
-    phone = recipient_info.get("phone") or context.get("phone") or "+15550192834"
+    phone = recipient_info.get("phone") or context.get("phone") or ""
     email = recipient_info.get("email") or context.get("email") or "user@example.com"
 
     rendered_subject = render_template_string(template.subject, context)
@@ -238,8 +264,11 @@ def dispatch_single_template(template, recipient_info=None, extra_context=None):
     channel = template.channel
 
     if channel == "whatsapp":
-        result = send_whatsapp_message(phone, rendered_body)
-        recipient = phone or "+15550192834"
+        recipient = (
+            os.getenv('WHATSAPP_TEST_RECIPIENT', '').strip()
+            or phone
+        )
+        result = send_whatsapp_message(recipient, rendered_body)
     elif channel == "email":
         result = send_email_message(email, rendered_subject, rendered_body)
         recipient = email or "user@example.com"
